@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Operational Audit — StreamOps AI</title>
+  <meta name="description" content="A 45-minute discovery session that shows you exactly which processes in your business should be automated — and what it would save you. $750 AUD, delivered within 3 business days." />
+  <meta name="keywords" content="AI business audit, automation audit, business process review, automation roadmap Australia, workflow automation audit" />
+  <link rel="canonical" href="https://streamopsai.com.au/audit" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://streamopsai.com.au/audit" />
+  <meta property="og:title" content="AI Operational Audit — StreamOps AI" />
+  <meta property="og:description" content="Know exactly where AI can save your business time and money. 45-minute audit + written roadmap + savings estimate. $750 AUD." />
+  <meta property="og:image" content="https://streamopsai.com.au/og-image.png" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI Operational Audit",
+    "provider": {
+      "@type": "Organization",
+      "name": "StreamOps AI",
+      "url": "https://streamopsai.com.au",
+      "email": "hello@streamopsai.com.au"
+    },
+    "description": "A 45-minute discovery session delivering a written Automation Roadmap, cost/time savings estimate, and prioritised quick wins list for Australian SMBs.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "AUD",
+      "price": "750",
+      "availability": "https://schema.org/InStock"
+    },
+    "areaServed": "AU"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0c1425;
+      --navy-mid:   #111d35;
+      --navy-card:  #162040;
+      --blue:       #3b82f6;
+      --blue-light: #60a5fa;
+      --teal:       #06b6d4;
+      --teal-light: #22d3ee;
+      --white:      #ffffff;
+      --off-white:  #f8fafc;
+      --muted:      #94a3b8;
+      --border:     rgba(255,255,255,0.08);
+      --radius:     12px;
+      --radius-lg:  20px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: #1e293b;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(12,20,37,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--white);
+      font-weight: 700; font-size: 18px; letter-spacing: -0.3px;
+    }
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 18px; height: 18px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+    .nav-links a.active { color: var(--white); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .nav-dropdown > a svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-dropdown:hover > a svg { transform: rotate(180deg); }
+    .dropdown-menu {
+      position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      background: var(--navy-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      min-width: 240px; padding: 8px;
+      opacity: 0; pointer-events: none;
+      transform: translateX(-50%) translateY(-6px);
+      transition: opacity 0.18s, transform 0.18s;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1; pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px; border-radius: 8px;
+      text-decoration: none; color: var(--white);
+      transition: background 0.15s;
+    }
+    .dropdown-item:hover { background: rgba(255,255,255,0.06); }
+    .dropdown-item-icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .dropdown-item-icon.audit { background: rgba(59,130,246,0.15); }
+    .dropdown-item-icon.xero  { background: rgba(6,182,212,0.15); }
+    .dropdown-item-text strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .dropdown-item-text span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: var(--white); font-weight: 600; font-size: 14px;
+      padding: 10px 20px; border-radius: 8px;
+      text-decoration: none; transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 136px 24px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 800px;
+      background: radial-gradient(circle, rgba(59,130,246,0.13) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 64px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-card { max-width: 480px; margin: 0 auto; }
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: var(--blue-light);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900; line-height: 1.1; letter-spacing: -1.2px;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--blue-light), var(--teal-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px; color: var(--muted); line-height: 1.65; margin-bottom: 32px;
+    }
+    .hero-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .hero-bullets li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 15px; color: rgba(255,255,255,0.8); font-weight: 500;
+    }
+    .hero-bullets li::before {
+      content: '✓';
+      display: flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(34,197,94,0.15); color: #4ade80;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* Pricing card */
+    .hero-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+    }
+    .hero-card-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #94a3b8; margin-bottom: 6px;
+    }
+    .hero-card-price {
+      font-size: 52px; font-weight: 900; letter-spacing: -2px;
+      color: #0f172a; line-height: 1; margin-bottom: 4px;
+    }
+    .hero-card-price sup {
+      font-size: 22px; font-weight: 700; vertical-align: top;
+      margin-top: 8px; display: inline-block; letter-spacing: 0;
+    }
+    .hero-card-currency {
+      font-size: 16px; font-weight: 500; color: #94a3b8; margin-bottom: 20px;
+    }
+    .hero-card-divider {
+      height: 1px; background: #f1f5f9; margin: 20px 0;
+    }
+    .hero-card-includes {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #94a3b8; margin-bottom: 14px;
+    }
+    .hero-card-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .hero-card-items li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: #334155; line-height: 1.4;
+    }
+    .hero-card-items li .check {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      background: rgba(59,130,246,0.1); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+    }
+    .hero-card-cta {
+      display: block; width: 100%; margin-top: 24px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff; font-weight: 700; font-size: 16px;
+      padding: 16px; border-radius: 12px; text-align: center;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 8px 24px rgba(59,130,246,0.3);
+    }
+    .hero-card-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .hero-card-note {
+      text-align: center; font-size: 12px; color: #94a3b8; margin-top: 10px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 88px 24px; }
+    .section-inner { max-width: 1060px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: #eff6ff; color: var(--blue);
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 5px 12px;
+      border-radius: 20px; margin-bottom: 16px;
+    }
+    .section-tag.teal { background: rgba(6,182,212,0.1); color: var(--teal); }
+    h2 {
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800; letter-spacing: -0.7px; line-height: 1.15;
+      color: #0f172a;
+    }
+    h2.light { color: var(--white); }
+    .section-sub {
+      font-size: 17px; color: #64748b; line-height: 1.65; max-width: 580px; margin-top: 12px;
+    }
+    .section-sub.light { color: var(--muted); }
+
+    /* ── DELIVERABLES ── */
+    .deliverables { background: #fff; }
+    .deliverables-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .deliverable-card {
+      background: var(--off-white);
+      border: 1px solid #e2e8f0; border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .deliverable-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-color: #cbd5e1; }
+    .deliverable-num {
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    }
+    .deliverable-icon { font-size: 32px; margin-bottom: 14px; }
+    .deliverable-card h3 {
+      font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 8px;
+    }
+    .deliverable-card p { font-size: 14px; color: #64748b; line-height: 1.6; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--off-white); }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; margin-top: 52px;
+      position: relative;
+    }
+    .how-steps::before {
+      content: '';
+      position: absolute; top: 28px; left: calc(16.67% + 28px); right: calc(16.67% + 28px);
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), var(--teal));
+      opacity: 0.25;
+    }
+    @media (max-width: 700px) {
+      .how-steps { grid-template-columns: 1fr; gap: 32px; }
+      .how-steps::before { display: none; }
+    }
+    .how-step { text-align: center; position: relative; }
+    .how-step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff; font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(59,130,246,0.3);
+      position: relative; z-index: 1;
+    }
+    .how-step h3 { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+    .how-step p { font-size: 14px; color: #64748b; line-height: 1.6; }
+    .how-step .how-step-note {
+      display: inline-block; margin-top: 12px;
+      background: #eff6ff; color: var(--blue);
+      font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 20px;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .who { background: #fff; }
+    .who-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start; margin-top: 12px;
+    }
+    @media (max-width: 700px) { .who-grid { grid-template-columns: 1fr; } }
+    .who-fits h3 {
+      font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 16px;
+    }
+    .who-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .who-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 15px; color: #334155; line-height: 1.5;
+    }
+    .who-check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+    }
+    .who-check.yes { background: rgba(34,197,94,0.12); color: #16a34a; }
+    .who-check.no  { background: rgba(239,68,68,0.1); color: #dc2626; }
+
+    /* ── WHAT HAPPENS NEXT ── */
+    .next { background: var(--navy); }
+    .next-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+    }
+    @media (max-width: 700px) { .next-inner { grid-template-columns: 1fr; } }
+    .next-content h2 { margin-bottom: 16px; }
+    .next-content p {
+      font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 12px;
+    }
+    .next-tiers { display: flex; flex-direction: column; gap: 14px; }
+    .next-tier {
+      background: var(--navy-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .next-tier-left h4 {
+      font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 2px;
+    }
+    .next-tier-left p { font-size: 13px; color: var(--muted); }
+    .next-tier-price {
+      font-size: 16px; font-weight: 800; color: var(--teal-light); white-space: nowrap;
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--off-white); }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 48px;
+    }
+    @media (max-width: 700px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item {
+      background: #fff;
+      border: 1px solid #e2e8f0; border-radius: var(--radius);
+      padding: 24px;
+    }
+    .faq-item h3 {
+      font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 8px;
+    }
+    .faq-item p { font-size: 14px; color: #64748b; line-height: 1.65; }
+
+    /* ── BOOK CTA ── */
+    .book-cta {
+      background: var(--navy);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .book-cta::before {
+      content: '';
+      position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .book-cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .book-cta h2 { color: var(--white); margin-bottom: 16px; }
+    .book-cta p {
+      font-size: 17px; color: var(--muted); line-height: 1.65; margin-bottom: 36px;
+    }
+    .book-cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #fff; font-weight: 700; font-size: 17px;
+      padding: 18px 36px; border-radius: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 10px 28px rgba(59,130,246,0.35);
+    }
+    .book-cta-btn:hover { opacity: 0.92; transform: translateY(-2px); }
+    .book-cta-sub {
+      margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070d1a;
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--white);
+      font-weight: 700; font-size: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      color: rgba(255,255,255,0.2); font-size: 12px;
+      width: 100%; text-align: center;
+      margin-top: 24px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      StreamOps AI
+    </a>
+    <ul class="nav-links">
+      <li class="nav-dropdown">
+        <a href="#">
+          Products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <div class="dropdown-menu">
+          <a href="audit.html" class="dropdown-item">
+            <div class="dropdown-item-icon audit">🔍</div>
+            <div class="dropdown-item-text">
+              <strong>AI Operational Audit</strong>
+              <span>Discover your automation opportunities — $750</span>
+            </div>
+          </a>
+        </div>
+      </li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="audit.html" class="nav-cta active">Book an Audit →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">AI Operational Audit</div>
+      <h1>Know exactly where AI can <span>save your business</span> time and money</h1>
+      <p class="hero-sub">
+        A 45-minute working session to map your operations, identify every automation opportunity, and hand you a written roadmap — so you know precisely what to build and why.
+      </p>
+      <ul class="hero-bullets">
+        <li>45-minute live discovery session</li>
+        <li>Written Automation Roadmap (delivered within 3 business days)</li>
+        <li>Cost &amp; time savings estimate for each opportunity</li>
+        <li>Prioritised quick wins list — sorted by impact and effort</li>
+      </ul>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-label">One-off service</div>
+      <div class="hero-card-price"><sup>$</sup>750</div>
+      <div class="hero-card-currency">AUD incl. GST</div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-includes">What's included</div>
+      <ul class="hero-card-items">
+        <li>
+          <span class="check">✓</span>
+          <span>45-min discovery session (video call)</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Written Automation Roadmap document</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Cost &amp; time savings estimate per opportunity</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Prioritised quick wins — top 3–5 automations</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Delivered within 3 business days of your call</span>
+        </li>
+      </ul>
+      <a href="mailto:hello@streamopsai.com.au?subject=AI Audit Booking&body=Hi Ross,%0D%0A%0D%0AI'd like to book an AI Operational Audit.%0D%0A%0D%0ACompany name:%0D%0AIndustry:%0D%0ANumber of staff:%0D%0ABiggest manual pain point:%0D%0A%0D%0AThanks" class="hero-card-cta">
+        Book your Audit →
+      </a>
+      <p class="hero-card-note">Pay by invoice after booking · No lock-in</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DELIVERABLES ── -->
+<section class="deliverables">
+  <div class="section-inner">
+    <span class="section-tag">What you get</span>
+    <h2>Four deliverables. One clear picture.</h2>
+    <p class="section-sub">Everything you need to make a confident, informed decision about where to invest in automation.</p>
+
+    <div class="deliverables-grid">
+
+      <div class="deliverable-card">
+        <div class="deliverable-num">01</div>
+        <div class="deliverable-icon">📞</div>
+        <h3>45-Min Discovery Session</h3>
+        <p>A structured video call where we walk through every area of your operations — customer workflows, staff processes, admin tasks, reporting, communications, and more. No homework required. Just talk us through how your business works today.</p>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-num">02</div>
+        <div class="deliverable-icon">🗺️</div>
+        <h3>Written Automation Roadmap</h3>
+        <p>A written document cataloguing every automation opportunity identified during your session. Each one is described clearly — what it does, what triggers it, and what system it connects to. Your blueprint for the next 6–12 months.</p>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-num">03</div>
+        <div class="deliverable-icon">💰</div>
+        <h3>Cost &amp; Time Savings Estimate</h3>
+        <p>For each automation opportunity, we estimate the hours saved per week and the rough cost to build it. You'll see the ROI picture clearly — which automations pay for themselves in weeks, and which are longer-term strategic plays.</p>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="deliverable-num">04</div>
+        <div class="deliverable-icon">⚡</div>
+        <h3>Prioritised Quick Wins List</h3>
+        <p>Not everything needs to be built at once. We identify the top 3–5 automations you could implement immediately — sorted by impact and ease of implementation — so you know exactly where to start.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how">
+  <div class="section-inner">
+    <span class="section-tag teal">The process</span>
+    <h2>From booking to roadmap in 3 steps</h2>
+    <p class="section-sub">Simple, fast, and requires nothing from you except 45 minutes of your time.</p>
+
+    <div class="how-steps">
+
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <h3>Book &amp; confirm</h3>
+        <p>Email us to book your session. We'll confirm a time and send a short pre-call questionnaire — takes 5 minutes to complete and helps us use the 45 minutes as efficiently as possible.</p>
+        <span class="how-step-note">Day 0</span>
+      </div>
+
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <h3>45-minute discovery call</h3>
+        <p>We walk through your operations together on a video call. We ask the right questions, you tell us how things work today. We take detailed notes and identify every automation opportunity in real time.</p>
+        <span class="how-step-note">Your scheduled date</span>
+      </div>
+
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <h3>Receive your Roadmap</h3>
+        <p>Within 3 business days of your call, your written Automation Roadmap lands in your inbox — complete with savings estimates and your prioritised quick wins list.</p>
+        <span class="how-step-note">Within 3 business days</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ── -->
+<section class="who">
+  <div class="section-inner">
+    <span class="section-tag">Who it's for</span>
+    <h2>Is this right for your business?</h2>
+
+    <div class="who-grid" style="margin-top:40px">
+      <div class="who-fits">
+        <h3>Great fit ✓</h3>
+        <ul class="who-list">
+          <li>
+            <span class="who-check yes">✓</span>
+            Australian business with 5–200 staff
+          </li>
+          <li>
+            <span class="who-check yes">✓</span>
+            $1M–$20M annual revenue
+          </li>
+          <li>
+            <span class="who-check yes">✓</span>
+            Feeling the weight of manual admin and data entry
+          </li>
+          <li>
+            <span class="who-check yes">✓</span>
+            Staff spending hours on repetitive tasks that should take minutes
+          </li>
+          <li>
+            <span class="who-check yes">✓</span>
+            Business owner who wants to stop being the bottleneck
+          </li>
+          <li>
+            <span class="who-check yes">✓</span>
+            Operations team handling any manual, repeatable workflow
+          </li>
+        </ul>
+      </div>
+      <div class="who-fits">
+        <h3>Not the right fit ✗</h3>
+        <ul class="who-list">
+          <li>
+            <span class="who-check no">✗</span>
+            Pre-revenue or very early-stage startups (not enough process to audit yet)
+          </li>
+          <li>
+            <span class="who-check no">✗</span>
+            Looking for a generic IT consulting engagement — we focus on practical, operational automation
+          </li>
+          <li>
+            <span class="who-check no">✗</span>
+            Expecting us to build the automations during the audit — this is a discovery and planning session
+          </li>
+        </ul>
+        <p style="margin-top:20px;font-size:14px;color:#64748b">
+          Not sure if you're a fit? <a href="mailto:hello@streamopsai.com.au" style="color:var(--blue);text-decoration:none;font-weight:600">Email us</a> — we'll give you an honest answer.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT HAPPENS NEXT ── -->
+<section class="next">
+  <div class="next-inner">
+    <div class="next-content">
+      <span class="section-tag teal">After the Audit</span>
+      <h2 class="light">Most clients find 3–5 automations worth building straight away</h2>
+      <p>The Audit is designed to stand alone — you walk away with everything you need to hand to any developer or automation agency.</p>
+      <p>But if you want us to build them, we scope each automation as a fixed-price project. You know exactly what you're getting, what it costs, and when it'll be done — before we start.</p>
+      <p>Once an automation is live, we offer optional ongoing support to monitor, tweak, and expand it as your business evolves. No lock-in required.</p>
+    </div>
+    <div class="next-tiers">
+      <div class="next-tier" style="border-color:rgba(59,130,246,0.3)">
+        <div class="next-tier-left">
+          <h4>🔧 Scoped Build</h4>
+          <p>Fixed-price project — one automation, fully delivered</p>
+        </div>
+        <div class="next-tier-price">$2k–$5k</div>
+      </div>
+      <div class="next-tier">
+        <div class="next-tier-left">
+          <h4>🔁 Ongoing Support</h4>
+          <p>Monitoring, tweaks, and expansions after go-live</p>
+        </div>
+        <div class="next-tier-price" style="font-size:14px;color:var(--teal-light)">Contact us</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);padding-left:4px">All prices AUD · No lock-in contracts</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq">
+  <div class="section-inner">
+    <span class="section-tag">FAQ</span>
+    <h2>Common questions</h2>
+
+    <div class="faq-grid">
+
+      <div class="faq-item">
+        <h3>Do you only work with Xero businesses?</h3>
+        <p>No — we work with any Australian business that has repetitive manual processes. Xero is one tool we connect to regularly, but automations can span any combination of software your business uses: email, spreadsheets, CRMs, industry platforms, and more.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What do I need to prepare before the call?</h3>
+        <p>Nothing formal. We'll send a short pre-call questionnaire (5 minutes) to help us understand your business. On the call itself, just be ready to walk us through a normal week — we'll ask the right questions.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How is the Roadmap delivered?</h3>
+        <p>As a written PDF document, emailed to you within 3 business days of your discovery call. It includes all four deliverables — the full roadmap, savings estimates, and your prioritised quick wins list.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is the $750 applied to a build if I sign up?</h3>
+        <p>Not formally, but we take it into account when scoping build projects for clients who engage us afterwards. We want the Audit to feel like genuine value — not a sales pitch dressed up as a service.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What if I want to implement the roadmap myself?</h3>
+        <p>That's completely fine — the Roadmap is yours to use however you like. We write it in plain language so that any competent developer or automation agency can pick it up and run with it. No dependency on us.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What's your refund policy?</h3>
+        <p>If you complete the discovery call and we can't identify at least 3 legitimate automation opportunities for your business, we'll refund you in full. No questions asked. We've yet to need to do this.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOK CTA ── -->
+<section class="book-cta">
+  <div class="book-cta-inner">
+    <h2>Ready to find out what you could automate?</h2>
+    <p>
+      Book your AI Operational Audit and walk away with a clear, written plan for exactly which processes in your business should be automated — and what it would save you.
+    </p>
+    <a href="mailto:hello@streamopsai.com.au?subject=AI Audit Booking&body=Hi Ross,%0D%0A%0D%0AI'd like to book an AI Operational Audit.%0D%0A%0D%0ACompany name:%0D%0AIndustry:%0D%0ANumber of staff:%0D%0ABiggest manual pain point:%0D%0A%0D%0AThanks" class="book-cta-btn">
+      Book your Audit — $750 AUD →
+    </a>
+    <p class="book-cta-sub">Email us to book · Pay by invoice · No lock-in</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      StreamOps AI
+    </a>
+    <div class="footer-links">
+      <a href="audit.html">AI Audit</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#about">About</a>
+      <a href="mailto:hello@streamopsai.com.au">Contact</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 StreamOps AI · ASIC Registered · Australian-owned &amp; operated · hello@streamopsai.com.au</p>
+  </div>
+</footer>
+
+</body>
+</html>

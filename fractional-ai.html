@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractional AI — Your Part-Time AI Implementation Partner — StreamOps AI</title>
+  <meta name="description" content="Ongoing AI implementation for Australian SMBs. Weekly sessions, hands-on building, and team training — priced at roughly 10% of what we save you. $1,000–$3,000/month." />
+  <link rel="canonical" href="https://streamopsai.com.au/fractional-ai" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://streamopsai.com.au/fractional-ai" />
+  <meta property="og:title" content="Fractional AI — StreamOps AI" />
+  <meta property="og:description" content="Your part-time AI implementation partner. We build your automations, train your team, and keep expanding what's possible — week by week." />
+  <meta property="og:image" content="https://streamopsai.com.au/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0c1425;
+      --blue:  #3b82f6;
+      --teal:  #06b6d4;
+      --white: #ffffff;
+      --muted: #94a3b8;
+      --text:  #1e293b;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(12,20,37,0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px; }
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
+    .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--blue), var(--teal)); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-links { display: flex; list-style: none; gap: 4px; margin-left: auto; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; transition: color 0.15s; display: flex; align-items: center; gap: 4px; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a svg { width: 14px; height: 14px; }
+    .dropdown-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: var(--white); border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 8px; min-width: 280px; z-index: 200; }
+    .nav-dropdown:hover .dropdown-menu { display: flex; flex-direction: column; gap: 2px; }
+    .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; transition: background 0.12s; }
+    .dropdown-item:hover { background: #f8fafc; }
+    .dropdown-item-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .dropdown-item-icon.audit { background: rgba(59,130,246,0.15); }
+    .dropdown-item-icon.retainer { background: rgba(168,85,247,0.15); }
+    .dropdown-item-text strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #0f172a; }
+    .dropdown-item-text span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { background: linear-gradient(135deg, var(--blue), var(--teal)); color: var(--white); font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 9px; transition: opacity 0.15s, transform 0.15s; white-space: nowrap; }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 130px 24px 80px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(168,85,247,0.12);
+      color: #a855f7;
+      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5.5vw, 58px); font-weight: 900; letter-spacing: -1.5px;
+      color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero h1 span { background: linear-gradient(135deg, var(--blue), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: clamp(16px, 2vw, 19px); color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 620px; margin: 0 auto 36px; }
+    .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: var(--white); font-weight: 700; font-size: 16px;
+      padding: 16px 28px; border-radius: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.35); }
+    .btn-secondary {
+      display: inline-flex; align-items: center;
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15);
+      color: var(--white); font-weight: 600; font-size: 16px;
+      padding: 16px 28px; border-radius: 12px;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+    .btn-price-tag { font-size: 13px; font-weight: 500; opacity: 0.85; }
+    .hero-note { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+    /* ── SECTION BASE ── */
+    .section-inner { max-width: 1060px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: rgba(59,130,246,0.1); color: var(--blue);
+      font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .section-tag.purple { background: rgba(168,85,247,0.1); color: #a855f7; }
+
+    /* ── WHAT YOU GET ── */
+    .what-you-get { padding: 80px 24px; background: #fff; }
+    .what-you-get h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; color: var(--navy); margin-bottom: 16px; line-height: 1.15; }
+    .what-you-get .section-sub { font-size: 17px; color: #475569; line-height: 1.7; margin-bottom: 56px; max-width: 680px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+    .feature-card { background: #f8fafc; border-radius: 16px; padding: 28px; border: 1.5px solid #e2e8f0; }
+    .feature-icon { font-size: 28px; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.3px; }
+    .feature-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+
+    /* ── PRICING ── */
+    .pricing-section { padding: 80px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    .pricing-section h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; color: var(--navy); margin-bottom: 14px; }
+    .pricing-note { font-size: 16px; color: #475569; line-height: 1.7; margin-bottom: 48px; max-width: 600px; }
+    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 768px) { .tiers-grid { grid-template-columns: 1fr; } }
+    .tier-card { background: #fff; border-radius: 16px; padding: 32px; border: 1.5px solid #e2e8f0; display: flex; flex-direction: column; }
+    .tier-card.featured { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 8px 32px rgba(59,130,246,0.1); }
+    .tier-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; background: rgba(59,130,246,0.1); color: var(--blue); }
+    .tier-card.featured .tier-badge { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; }
+    .tier-name { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.4px; }
+    .tier-price { font-size: 36px; font-weight: 900; color: var(--navy); letter-spacing: -1px; margin-bottom: 4px; }
+    .tier-price span { font-size: 16px; font-weight: 500; color: var(--muted); }
+    .tier-savings { font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+    .tier-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; }
+    .tier-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #374151; line-height: 1.5; }
+    .tier-features li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .tier-cta { display: block; text-align: center; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 700; background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; transition: opacity 0.15s; }
+    .tier-cta:hover { opacity: 0.9; }
+    .tier-cta.outline { background: #fff; border: 1.5px solid #e2e8f0; color: var(--navy); }
+    .tier-cta.outline:hover { border-color: var(--blue); color: var(--blue); background: #fff; }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works { padding: 80px 24px; background: var(--navy); }
+    .how-it-works h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; color: var(--white); margin-bottom: 14px; }
+    .how-it-works .section-sub { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 56px; max-width: 580px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+    .step { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; }
+    .step-num { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--teal); margin-bottom: 12px; }
+    .step-icon { font-size: 28px; margin-bottom: 12px; }
+    .step h3 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .step p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ── ROI SECTION ── */
+    .roi-section { padding: 80px 24px; background: #fff; border-top: 1px solid #e2e8f0; }
+    .roi-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    @media (max-width: 768px) { .roi-inner { grid-template-columns: 1fr; } }
+    .roi-section h2 { font-size: clamp(26px, 3.5vw, 38px); font-weight: 800; letter-spacing: -0.8px; color: var(--navy); margin-bottom: 16px; line-height: 1.2; }
+    .roi-section p { font-size: 16px; color: #475569; line-height: 1.75; margin-bottom: 16px; }
+    .roi-example { background: var(--navy); border-radius: 20px; padding: 36px; color: var(--white); }
+    .roi-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; }
+    .roi-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+    .roi-row:last-of-type { border-bottom: none; }
+    .roi-row .label { color: rgba(255,255,255,0.6); }
+    .roi-row .value { font-weight: 700; color: var(--white); }
+    .roi-row.highlight .value { color: #4ade80; font-size: 18px; font-weight: 900; }
+    .roi-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+    /* ── WHO IT'S FOR ── */
+    .who-section { padding: 80px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+    @media (max-width: 768px) { .who-grid { grid-template-columns: 1fr; } }
+    .who-card { background: #fff; border-radius: 14px; padding: 28px; border: 1.5px solid #e2e8f0; }
+    .who-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .who-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .who-card ul li { font-size: 14px; color: #374151; display: flex; gap: 10px; line-height: 1.5; }
+    .who-card ul li::before { flex-shrink: 0; margin-top: 1px; }
+    .fits li::before { content: '✓'; color: #22c55e; font-weight: 700; }
+    .fits { border-left: 3px solid #22c55e; }
+    .doesnt li::before { content: '×'; color: #ef4444; font-weight: 700; }
+    .doesnt { border-left: 3px solid #ef4444; }
+
+    /* ── FINAL CTA ── */
+    .final-cta { background: linear-gradient(135deg, #1e3a5f, var(--navy)); padding: 80px 24px; text-align: center; }
+    .final-cta h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; color: var(--white); margin-bottom: 16px; }
+    .final-cta p { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 560px; margin: 0 auto 36px; }
+    .final-cta-note { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 24px 24px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 700; font-size: 16px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      StreamOps AI
+    </a>
+
+    <ul class="nav-links">
+      <li class="nav-dropdown">
+        <a href="#">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+        <div class="dropdown-menu">
+          <a href="assessment.html" class="dropdown-item">
+            <div class="dropdown-item-icon audit">🔍</div>
+            <div class="dropdown-item-text">
+              <strong>AI Assessment</strong>
+              <span>Full roadmap of your automation opportunities — $1,000</span>
+            </div>
+          </a>
+          <a href="fractional-ai.html" class="dropdown-item">
+            <div class="dropdown-item-icon retainer">🤝</div>
+            <div class="dropdown-item-text">
+              <strong>Fractional AI</strong>
+              <span>Ongoing AI implementation — $1,000–$3,000/mo</span>
+            </div>
+          </a>
+        </div>
+      </li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="index.html#assess" class="nav-cta">Get Free Quick Win →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">Step 3 — Fractional AI</div>
+  <h1>Your part-time <span>AI implementation</span><br>partner — not a vendor</h1>
+  <p class="hero-sub">
+    We don't hand you a strategy doc and leave. We show up every week, build your automations alongside you, train your team, and stay until the work is done and the value is proven.
+  </p>
+  <div class="hero-ctas">
+    <a href="mailto:hello@streamopsai.com.au?subject=Fractional AI Enquiry&body=Hi Ross,%0D%0A%0D%0AI'm interested in Fractional AI for my business.%0D%0A%0D%0ACompany name:%0D%0AIndustry:%0D%0ANumber of staff:%0D%0AWhat we need help with:%0D%0A%0D%0AThanks" class="btn-primary">
+      Book a Discovery Call
+      <span class="btn-price-tag">Free · 30 mins</span>
+    </a>
+    <a href="assessment.html" class="btn-secondary">
+      Start with an Assessment first →
+    </a>
+  </div>
+  <p class="hero-note">4-month minimum · Sessions from monthly to weekly · Builds scoped separately</p>
+</section>
+
+<!-- ── WHAT YOU GET ── -->
+<section class="what-you-get">
+  <div class="section-inner">
+    <span class="section-tag purple">What's included</span>
+    <h2>Everything you need to actually implement AI — not just talk about it</h2>
+    <p class="section-sub">Most consultants give you a plan. We give you a plan and then we execute it with you.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Regular strategy sessions</h3>
+        <p>Standing calls (monthly, fortnightly, or weekly depending on your tier) to review what's working, diagnose blockers, and plan the next moves. Every session is recorded so your team can refer back.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏗️</div>
+        <h3>Custom automation builds</h3>
+        <p>Need something built? We scope and quote each automation as a fixed-price project — so you know exactly what you're getting and what it costs before we start. Retainer clients get priority scheduling and 15% off all builds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Team training & handover</h3>
+        <p>Every automation comes with documentation and a walkthrough for your team. You understand what was built and why — no black boxes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Savings tracking</h3>
+        <p>We measure what each automation saves — in hours and in dollars. At month 4, you'll know exactly what the engagement returned.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <h3>You own everything</h3>
+        <p>Every workflow, every integration, every system we build belongs to you. No lock-in, no "you need us to run it" — it's yours from day one.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Month 4 renewal review</h3>
+        <p>At the end of the 4-month term, we review what's been built, what it's saved, and what to tackle next. You decide if you want to continue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing-section">
+  <div class="section-inner">
+    <span class="section-tag purple">Pricing</span>
+    <h2>Your retainer buys expertise. Builds are quoted separately.</h2>
+    <p class="pricing-note">The retainer covers sessions, strategy, roadmap oversight, and team training. When you need something built, we scope it as a fixed-price project — so there are no surprises and no arbitrary limits on what you can achieve. Retainer clients get priority scheduling and 15% off all build quotes.</p>
+
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <span class="tier-badge">Starter</span>
+        <div class="tier-name">Starter</div>
+        <div class="tier-price">$1,000<span>/mo</span></div>
+        <p class="tier-savings">1 session per month · Best for self-sufficient teams</p>
+        <ul class="tier-features">
+          <li>1 × 45-min strategy session per month</li>
+          <li>AI roadmap oversight & prioritisation</li>
+          <li>Session recording & action summary</li>
+          <li>Email support between sessions</li>
+          <li>15% off all fixed-price automation builds</li>
+          <li>4-month term · Cancel at term end</li>
+        </ul>
+        <a href="mailto:hello@streamopsai.com.au?subject=Fractional AI — Starter Tier" class="tier-cta outline">Get started →</a>
+      </div>
+
+      <div class="tier-card featured">
+        <span class="tier-badge">Most Popular</span>
+        <div class="tier-name">Partner</div>
+        <div class="tier-price">$2,000<span>/mo</span></div>
+        <p class="tier-savings">2 sessions per month · Best for active implementation</p>
+        <ul class="tier-features">
+          <li>2 × 45-min sessions per month</li>
+          <li>AI roadmap oversight & prioritisation</li>
+          <li>Session recordings & action summaries</li>
+          <li>Priority email support between sessions</li>
+          <li>Team training & documentation support</li>
+          <li>15% off all fixed-price automation builds</li>
+          <li>4-month term · Cancel at term end</li>
+        </ul>
+        <a href="mailto:hello@streamopsai.com.au?subject=Fractional AI — Partner Tier" class="tier-cta">Get started →</a>
+      </div>
+
+      <div class="tier-card">
+        <span class="tier-badge">Embedded</span>
+        <div class="tier-name">Embedded</div>
+        <div class="tier-price">$4,000<span>/mo</span></div>
+        <p class="tier-savings">4 sessions per month · Best for fast-moving teams</p>
+        <ul class="tier-features">
+          <li>4 × 45-min sessions per month (weekly)</li>
+          <li>AI roadmap oversight & prioritisation</li>
+          <li>Session recordings & action summaries</li>
+          <li>Priority support + same-day response</li>
+          <li>Team training & documentation support</li>
+          <li>Monthly savings report</li>
+          <li>15% off all fixed-price automation builds</li>
+          <li>4-month term · Cancel at term end</li>
+        </ul>
+        <a href="mailto:hello@streamopsai.com.au?subject=Fractional AI — Embedded Tier" class="tier-cta outline">Get started →</a>
+      </div>
+    </div>
+
+    <p style="margin-top:32px;font-size:14px;color:#64748b;text-align:center;">All tiers require a completed <a href="assessment.html" style="color:var(--blue);font-weight:600;">AI Assessment</a> first — so we know exactly what to prioritise before we start.</p>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-it-works">
+  <div class="section-inner">
+    <span class="section-tag" style="background:rgba(6,182,212,0.12);color:var(--teal);">How it works</span>
+    <h2>What a 4-month engagement looks like</h2>
+    <p class="section-sub">We follow a consistent pattern that moves from discovery to delivering measurable savings — every time.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">MONTH 1</div>
+        <div class="step-icon">🗺️</div>
+        <h3>Map & prioritise</h3>
+        <p>We review the AI Assessment roadmap, confirm priorities with your team, and scope the first automation builds. You'll know exactly what each build costs before any work starts.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">MONTH 2</div>
+        <div class="step-icon">🏗️</div>
+        <h3>Build & expand</h3>
+        <p>We go deeper — connecting more systems, automating more workflows. Your team starts taking ownership as we train them week by week.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">MONTH 3</div>
+        <div class="step-icon">🔍</div>
+        <h3>Optimise & measure</h3>
+        <p>We measure what's running, fix edge cases, and tackle the next layer of opportunity. You're tracking hours saved and dollars recovered.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">MONTH 4</div>
+        <div class="step-icon">🎓</div>
+        <h3>Handover & review</h3>
+        <p>Full documentation, team training, and a savings report. You decide whether to continue, scale up, or run independently. You own everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROI EXAMPLE ── -->
+<section class="roi-section">
+  <div class="section-inner">
+    <div class="roi-inner">
+      <div>
+        <span class="section-tag purple">The numbers</span>
+        <h2>What does a 10× return actually look like?</h2>
+        <p>Most Australian SMBs spend 15–30% of their operating cost on tasks that AI can handle. For a 20-person business, that's often $100K+ per year in recoverable time.</p>
+        <p>Our pricing reflects that. If we find and fix $120,000 in annual waste, the Growth tier ($24,000/year) pays for itself nearly five times over in the first year alone.</p>
+        <p style="font-size:14px;color:#94a3b8;">Example numbers based on a 20–30 person professional services firm. Your results will vary.</p>
+      </div>
+      <div class="roi-example">
+        <div class="roi-label">Example ROI — 20-person professional services firm</div>
+        <div class="roi-row">
+          <span class="label">Admin time recovered</span>
+          <span class="value">18 hrs/week</span>
+        </div>
+        <div class="roi-row">
+          <span class="label">Avg cost of admin time</span>
+          <span class="value">$35/hr</span>
+        </div>
+        <div class="roi-row">
+          <span class="label">Annual time savings</span>
+          <span class="value">$32,760</span>
+        </div>
+        <div class="roi-row">
+          <span class="label">Error reduction savings</span>
+          <span class="value">$18,000</span>
+        </div>
+        <div class="roi-row">
+          <span class="label">Faster invoicing (cash flow)</span>
+          <span class="value">$9,000</span>
+        </div>
+        <div class="roi-row highlight">
+          <span class="label">Total annual savings</span>
+          <span class="value">~$59,760</span>
+        </div>
+        <div class="roi-row">
+          <span class="label">Fractional AI cost (Growth tier)</span>
+          <span class="value" style="color:#f87171;">$24,000/yr</span>
+        </div>
+        <p class="roi-note">Net return in year 1: ~$35,760. ROI: 2.5×. Ongoing from year 2: 100% savings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ── -->
+<section class="who-section">
+  <div class="section-inner">
+    <span class="section-tag purple">Is this right for you?</span>
+    <h2 style="font-size:clamp(26px,3.5vw,38px);font-weight:800;letter-spacing:-0.8px;color:var(--navy);margin-bottom:8px;">Fractional AI is a fit if…</h2>
+    <p style="font-size:16px;color:#475569;line-height:1.7;max-width:600px;">We're selective about who we take on — because the model only works when both sides are committed.</p>
+
+    <div class="who-grid">
+      <div class="who-card fits">
+        <h3>✅ Great fit</h3>
+        <ul>
+          <li>You run an Australian business with 5–100 staff</li>
+          <li>You have repetitive manual processes eating your team's time</li>
+          <li>You've already completed (or are booking) an AI Assessment</li>
+          <li>You want to implement AI — not just learn about it</li>
+          <li>Your team is open to changing how they work</li>
+          <li>You can commit to 4 months and weekly sessions</li>
+        </ul>
+      </div>
+      <div class="who-card doesnt">
+        <h3>❌ Not a great fit</h3>
+        <ul>
+          <li>You want a one-off project with no ongoing relationship</li>
+          <li>Your business processes are still being defined and change weekly</li>
+          <li>You need a full-time in-house employee, not a part-time partner</li>
+          <li>You're looking for a cheap offshore tech resource</li>
+          <li>Leadership isn't committed to the change management side</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div class="section-inner" style="text-align:center;">
+    <h2>Ready to make AI a real part of your operations?</h2>
+    <p>
+      The first step is an AI Assessment — a 45-minute deep-dive that maps every automation opportunity in your business. That's where every Fractional AI engagement starts.
+    </p>
+    <div class="hero-ctas" style="justify-content:center;">
+      <a href="assessment.html" class="btn-primary">
+        Book an AI Assessment first
+        <span class="btn-price-tag">$1,000 AUD</span>
+      </a>
+      <a href="mailto:hello@streamopsai.com.au?subject=Fractional AI — Discovery Call" class="btn-secondary">
+        Ask a question →
+      </a>
+    </div>
+    <p class="final-cta-note">Or start free — <a href="index.html#assess" style="color:rgba(255,255,255,0.5);text-decoration:underline;">get your free AI quick win</a> first</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      StreamOps AI
+    </a>
+    <div class="footer-links">
+      <a href="assessment.html">AI Assessment</a>
+      <a href="fractional-ai.html">Fractional AI</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#about">About</a>
+      <a href="mailto:hello@streamopsai.com.au">Contact</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 StreamOps AI · ASIC Registered · Australian-owned &amp; operated · hello@streamopsai.com.au</p>
+  </div>
+</footer>
+
+</body>
+</html>
