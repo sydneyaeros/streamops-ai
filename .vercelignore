@@ -1,0 +1,5 @@
+# Private files — not served by Vercel
+docs/
+app/node_modules/
+*.md
+.env*
